@@ -2835,12 +2835,6 @@
 
             <!-- ACCIONES DEL SISTEMA Y ROUTER -->
             <div class="card" style="margin-top: 14px; padding: 12px;">
-                <div style="font-weight: bold; margin-bottom: 10px; color: var(--accent); display: flex; align-items: center;">
-                    <svg class="icon" style="margin-right: 6px;">
-                        <use xlink:href="#icon-server-security" href="#icon-server-security"></use>
-                    </svg> Sistema y Red
-                </div>
-
                 <div class="chip-mini-grid" style="gap: 8px; margin-bottom: 10px;">
                     <button class="btn-action"
                         style="flex: 1; padding: 10px 8px; font-weight: bold; background: rgba(255, 152, 0, 0.15); color: #ff9800; border-color: #ff9800;"
@@ -2868,27 +2862,13 @@
                         </svg> Reiniciar iPad
                     </button>
 
-                    <button class="btn-action" id="btn-toggle-router-frame"
+                    <button class="btn-action" id="btn-abrir-router"
                         style="flex: 1; padding: 10px 8px; font-weight: bold; background: rgba(76, 175, 80, 0.18); color: #81c784; border-color: #4caf50;"
-                        onclick="toggleRouterFrame()">
+                        onclick="abrirRouter()">
                         <svg class="icon">
-                            <use xlink:href="#icon-transmission-tower" href="#icon-transmission-tower"></use>
-                        </svg> Router (192.168.1.1)
+                            <use xlink:href="#icon-server-security" href="#icon-server-security"></use>
+                        </svg> Configuración router
                     </button>
-                </div>
-
-                <!-- FRAME DEL ROUTER -->
-                <div id="router-frame-wrapper" style="display: none; margin-top: 12px; border-top: 1px solid var(--card-border); padding-top: 12px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                        <span style="font-size: 12px; color: var(--text-secondary);">http://192.168.1.1/</span>
-                        <div style="display: flex; gap: 6px;">
-                            <button class="btn-action" style="padding: 5px 10px; font-size: 11px;" onclick="recargarRouterFrame()">Recargar</button>
-                            <button class="btn-action" style="padding: 5px 10px; font-size: 11px; color: var(--danger); border-color: rgba(244,67,54,0.4);" onclick="toggleRouterFrame(false)">Ocultar</button>
-                        </div>
-                    </div>
-                    <iframe id="router-iframe" src=""
-                        style="width: 100%; height: 480px; border: 1px solid var(--card-border); border-radius: 12px; background: #ffffff; -webkit-overflow-scrolling: touch;">
-                    </iframe>
                 </div>
             </div>
         </div>
@@ -3678,27 +3658,26 @@
         }
 
         function reiniciarHomeAssistant() {
-            if (!confirm('¿Seguro que deseas reiniciar Home Assistant?')) return;
+            if (!confirm('¿Reiniciar Home Assistant?')) return;
             sendWS({
                 type: 'call_service',
                 domain: 'homeassistant',
                 service: 'restart'
             });
-            showNotification('[Home Assistant] Enviada orden de reinicio de Home Assistant.');
         }
 
         function reiniciarServidorHA() {
-            if (!confirm('¿Seguro que deseas reiniciar TODO el servidor de Home Assistant (hassio.host_reboot)?')) return;
+            if (!confirm('¿Reiniciar servidor de Home Assistant?')) return;
             sendWS({
                 type: 'call_service',
                 domain: 'hassio',
                 service: 'host_reboot'
             });
-            showNotification('[Servidor HA] Enviada orden de reinicio completo del host.');
+            showNotification('Reinicio completo del servidor');
         }
 
         function reiniciarIPad() {
-            if (!confirm('¿Ejecutar mantenimiento y recuperación automática del iPad?')) return;
+            if (!confirm('¿Reiniciar iPad?')) return;
             sendWS({
                 type: 'call_service',
                 domain: 'automation',
@@ -3708,36 +3687,6 @@
                     skip_condition: true
                 }
             });
-            showNotification('[iPad] Ejecutando automation.ipad_mantenimiento_y_recuperacion_automatica.');
-        }
-
-        function toggleRouterFrame(forceState) {
-            var wrapper = document.getElementById('router-frame-wrapper');
-            var iframe = document.getElementById('router-iframe');
-            var btn = document.getElementById('btn-toggle-router-frame');
-            if (!wrapper || !iframe) return;
-
-            var shouldShow = (typeof forceState === 'boolean')
-                ? forceState
-                : (wrapper.style.display === 'none' || wrapper.style.display === '');
-
-            if (shouldShow) {
-                wrapper.style.display = 'block';
-                if (!iframe.src || iframe.src === 'about:blank') {
-                    iframe.src = 'http://192.168.1.1/';
-                }
-                if (btn) btn.classList.add('active');
-            } else {
-                wrapper.style.display = 'none';
-                if (btn) btn.classList.remove('active');
-            }
-        }
-
-        function recargarRouterFrame() {
-            var iframe = document.getElementById('router-iframe');
-            if (iframe) {
-                iframe.src = 'http://192.168.1.1/?t=' + Date.now();
-            }
         }
 
         function updateEnergyPercentages() {
@@ -3787,6 +3736,10 @@
             var pct = ((value - min) / (max - min)) * 100;
             pct = Math.max(0, Math.min(100, pct));
             pointer.style.left = pct + '%';
+        }
+
+        function abrirRouter() {
+            window.location.href = 'http://192.168.1.1/';
         }
 
         function calcularDiasRestantes(mes, dia) {
@@ -5315,11 +5268,21 @@
                 }
             }
             var chipEl = getCachedElement('chip-' + id);
-            if (chipEl) {
+            if (chipEl && id !== 'script.navidad') {
                 if (st === 'on' || st === 'home' || st === 'active') {
                     chipEl.classList.add('active');
                 } else {
                     chipEl.classList.remove('active');
+                }
+            }
+            if (id === 'light.navidad') {
+                var chipNavidad = getCachedElement('chip-script.navidad');
+                if (chipNavidad) {
+                    if (st === 'on') {
+                        chipNavidad.classList.add('active');
+                    } else {
+                        chipNavidad.classList.remove('active');
+                    }
                 }
             }
             var chkEl = getCachedElement('chk-' + id);
