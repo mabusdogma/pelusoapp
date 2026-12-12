@@ -3667,7 +3667,7 @@
         }
 
         function reiniciarServidorHA() {
-            if (!confirm('¿Reiniciar servidor de Home Assistant?')) return;
+            if (!confirm('¿Reiniciar todo el servidor de HA?')) return;
             sendWS({
                 type: 'call_service',
                 domain: 'hassio',
@@ -5275,7 +5275,7 @@
                     chipEl.classList.remove('active');
                 }
             }
-            if (id === 'light.navidad') {
+            if (id === 'light.salon_navidad') {
                 var chipNavidad = getCachedElement('chip-script.navidad');
                 if (chipNavidad) {
                     if (st === 'on') {
@@ -5334,7 +5334,7 @@
                 var aparatosList = ['switch.motor', 'switch.laptops', 'switch.irrigacion2_huerto', 'switch.irrigacion2_jardin_bbq', 'switch.jardin_delantero', 'switch.nevera_lan', 'switch.horno', 'switch.cafetera', 'switch.fryer', 'switch.lavaplatos', 'switch.secadora', 'light.usb', 'switch.chimenea', 'switch.caja', 'switch.alitv_lan', 'switch.komar_lan', 'switch.ambientador', 'switch.arriba', 'fan.purificador', 'switch.deshumidificador_deshumidificador', 'switch.soldador'];
                 renderSimpleEntityList('list-aparatos', aparatosList, true);
             } else if (tabId === 'set-tab-luces') {
-                var lucesList = ['switch.ikea', 'light.mini2', 'switch.extra', 'light.techo', 'light.wled', 'light.salon_navidad', 'light.salon_navidad2', 'light.luz_ventilador', 'switch.calida_lan', 'switch.fria_lan', 'switch.bano_lan', 'switch.alilamp_lan', 'switch.aliled_lan', 'light.cabecero','light.led_ble', 'light.navidad', 'light.bluentrada_lan', 'switch.cochera', 'light.garage_lan', 'light.kurnik2_lan', 'light.kurnik_lan'];
+                var lucesList = ['switch.ikea', 'light.mini2', 'switch.extra', 'light.techo', 'light.wled', 'light.salon_navidad', 'light.salon_navidad2', 'light.luz_ventilador', 'switch.calida_lan', 'switch.fria_lan', 'switch.bano_lan', 'switch.alilamp_lan', 'switch.aliled_lan', 'light.cabecero','light.led_ble', 'light.bluentrada_lan', 'switch.cochera', 'light.garage_lan', 'light.kurnik2_lan', 'light.kurnik_lan'];
                 renderSimpleEntityList('list-luces', lucesList, true);
             } else if (tabId === 'set-tab-sensores') {
                 var sensoresList = ['binary_sensor.puerta', 'binary_sensor.salon', 'binary_sensor.salon2', 'binary_sensor.cocina', 'binary_sensor.garage', 'binary_sensor.terraza', 'binary_sensor.entrada', 'binary_sensor.arenero', 'binary_sensor.cocina_movimiento', 'binary_sensor.despacho_pres', 'binary_sensor.bano', 'binary_sensor.suite', 'binary_sensor.garage_mov', 'binary_sensor.barbacoa', 'binary_sensor.inundacion_alicja', 'binary_sensor.inundacion_salva', 'binary_sensor.inundacion_cocina', 'binary_sensor.inundacion_garage'];
